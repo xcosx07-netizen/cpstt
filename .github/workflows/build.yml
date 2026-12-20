@@ -29,9 +29,9 @@ jobs:
       - name: Build with Gradle
         run: |
           if [ -f ./gradlew ]; then
-            chmod +x ./gradlew && ./gradlew build --no-daemon --stacktrace
+            chmod +x ./gradlew && ./gradlew build --no-daemon --refresh-dependencies --stacktrace
           else
-            gradle build --no-daemon --stacktrace
+            gradle build --no-daemon --refresh-dependencies --stacktrace
           fi
 
       - name: Upload mod jar
