@@ -2,9 +2,9 @@ package com.srt.cpsdisplay;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -27,11 +27,11 @@ public class CpsMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        HudRenderCallback.EVENT.register((DrawContext context, RenderTickCounter tickCounter) -> {
-            MinecraftClient client = MinecraftClient.getInstance();
-            if (client.player == null || client.options.hudHidden) return;
+        HudRenderCallback.EVENT.register((GuiGraphics guiGraphics, DeltaTracker deltaTracker) -> {
+            Minecraft client = Minecraft.getInstance();
+            if (client.player == null || client.options.hideGui) return;
 
-            boolean attackPressed = client.options.attackKey.isPressed();
+            boolean attackPressed = client.options.keyAttack.isDown();
             if (attackPressed && !lastAttackPressed) {
                 recordClick();
             }
@@ -50,7 +50,7 @@ public class CpsMod implements ClientModInitializer {
             }
 
             String text = "CPS: " + displayCps + " (" + mode + ")";
-            context.drawTextWithShadow(client.textRenderer, text, 10, 10, 0xFFFFFF);
+            guiGraphics.drawString(client.font, text, 10, 10, 0xFFFFFF, true);
         });
     }
 }
