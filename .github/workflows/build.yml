@@ -39,4 +39,3 @@ jobs:
         with:
           name: fabric-mod-jar
           path: build/libs/*.jar
-```[cite: 17]
