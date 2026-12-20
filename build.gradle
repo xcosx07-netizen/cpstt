@@ -11,6 +11,18 @@ base {
 }
 
 repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "cpsdisplay" {
+            sourceSet sourceSets.main
+        }
+    }
 }
 
 dependencies {
