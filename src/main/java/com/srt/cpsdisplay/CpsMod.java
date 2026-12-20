@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderTickCounter;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -26,7 +27,7 @@ public class CpsMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        HudRenderCallback.EVENT.register((DrawContext context, net.minecraft.client.render.RenderTickCounter tickCounter) -> {
+        HudRenderCallback.EVENT.register((DrawContext context, RenderTickCounter tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.player == null || client.options.hudHidden) return;
 
@@ -40,7 +41,6 @@ public class CpsMod implements ClientModInitializer {
             String mode;
             int displayCps;
 
-            // منطق عرض فقط: Butterfly -> 15، و Jitter -> 10
             if (realCps >= 12) {
                 mode = "Butterfly";
                 displayCps = 15;
